@@ -1,0 +1,39 @@
+﻿@model ProductsApp.Models.WeatherResult?
+@{
+    ViewData["Title"] = "Weather";
+}
+
+<h2>Weather Lookup</h2>
+
+<form asp-action="Search" method="post" class="d-flex gap-2 mb-4" style="max-width:400px">
+    <input type="text" name="city" class="form-control" placeholder="Enter city name..." required />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+@if (Model != null)
+{
+    if (!Model.Success)
+    {
+        <div class="alert alert-danger">@Model.Error</div>
+    }
+    else
+    {
+        <div class="card" style="max-width:380px">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">@Model.City, @Model.Country</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-2">
+                    <img src="https://openweathermap.org/img/wn/@(Model.Icon)@@2x.png" alt="icon" width="64" />
+                    <div>
+                        <h3 class="mb-0">@Model.Temp.ToString("F1")°C</h3>
+                        <small class="text-muted text-capitalize">@Model.Description</small>
+                    </div>
+                </div>
+                <p class="mb-1">Feels like: <strong>@Model.FeelsLike.ToString("F1")°C</strong></p>
+                <p class="mb-1">Humidity: <strong>@Model.Humidity%</strong></p>
+                <p class="mb-0">Wind: <strong>@Model.WindSpeed m/s</strong></p>
+            </div>
+        </div>
+    }
+}
